@@ -9,8 +9,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/chat")
 public class ChatController {
 
+    private final GeminiService geminiService;
+
+    public ChatController(GeminiService geminiService) {
+        this.geminiService = geminiService;
+    }
+
     @GetMapping
     public String chat(@RequestParam String message) {
-        return "You asked: " + message + ". The real AI is coming soon.";
+        return geminiService.ask(message);
     }
-} 
+}
