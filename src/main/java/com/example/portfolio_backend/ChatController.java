@@ -1,5 +1,6 @@
 package com.example.portfolio_backend;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -15,8 +16,11 @@ public class ChatController {
         this.geminiService = geminiService;
     }
 
+    @CrossOrigin
     @GetMapping
     public String chat(@RequestParam String message) {
         return geminiService.ask(message);
     }
+
+
 }
