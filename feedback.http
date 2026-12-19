@@ -1,0 +1,9 @@
+POST http://localhost:8080/feedback
+Content-Type: application/json
+
+{
+  "message": "Nice portfolio, I liked the chatbot"
+}
+
+### 
+GET http://localhost:8080/feedback
